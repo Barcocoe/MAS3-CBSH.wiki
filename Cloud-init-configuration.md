@@ -1,0 +1,30 @@
+´´
+[DEFAULT]
+username=ansible-admin
+groups=Administrators
+inject_user_password=true
+first_logon_behaviour=no
+
+netbios_host_name_compatibility=true
+metadata_services=cloudbaseinit.metadata.services.configdrive.ConfigDriveService
+config_drive_raw_hhd=true
+config_drive_cdrom=true
+config_drive_vfat=true
+
+plugins=cloudbaseinit.plugins.common.mtu.MTUPlugin,
+        cloudbaseinit.plugins.common.sethostname.SetHostNamePlugin,
+        cloudbaseinit.plugins.common.networkconfig.NetworkConfigPlugin,
+        cloudbaseinit.plugins.windows.createuser.CreateUserPlugin,
+        cloudbaseinit.plugins.common.setuserpassword.SetUserPasswordPlugin,
+        cloudbaseinit.plugins.windows.extendvolumes.ExtendVolumesPlugin,
+        cloudbaseinit.plugins.common.localscripts.LocalScriptsPlugin
+
+local_scripts_path=C:\Program Files\Cloudbase Solutions\Cloudbase-Init\LocalScripts
+
+allow_reboot=true
+stop_service_on_exit=true
+check_latest_version=false
+verbose_logging=true
+logdir=C:\Program Files\Cloudbase Solutions\Cloudbase-Init\log\
+logfile=cloudbase-init.log
+´´
