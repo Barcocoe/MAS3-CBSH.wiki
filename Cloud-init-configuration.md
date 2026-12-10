@@ -1,8 +1,6 @@
 ## init.conf
 ```bash
 [DEFAULT]
-username=ansible-admin
-groups=Administrators
 inject_user_password=true
 first_logon_behaviour=no
 
@@ -14,9 +12,6 @@ config_drive_vfat=true
 
 plugins=cloudbaseinit.plugins.common.mtu.MTUPlugin,
         cloudbaseinit.plugins.common.sethostname.SetHostNamePlugin,
-        cloudbaseinit.plugins.common.networkconfig.NetworkConfigPlugin,
-        cloudbaseinit.plugins.windows.createuser.CreateUserPlugin,
-        cloudbaseinit.plugins.common.setuserpassword.SetUserPasswordPlugin,
         cloudbaseinit.plugins.windows.extendvolumes.ExtendVolumesPlugin,
         cloudbaseinit.plugins.common.localscripts.LocalScriptsPlugin
 
