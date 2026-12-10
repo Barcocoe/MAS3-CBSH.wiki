@@ -1,3 +1,4 @@
+## init.conf
 ```bash
 [DEFAULT]
 username=ansible-admin
@@ -27,4 +28,22 @@ check_latest_version=false
 verbose_logging=true
 logdir=C:\Program Files\Cloudbase Solutions\Cloudbase-Init\log\
 logfile=cloudbase-init.log
+```
+## unattend.conf
+```bash
+[DEFAULT]
+metadata_services=cloudbaseinit.metadata.services.configdrive.ConfigDriveService
+config_drive_raw_hhd=true
+config_drive_cdrom=true
+config_drive_vfat=true
+
+plugins=cloudbaseinit.plugins.common.mtu.MTUPlugin,
+        cloudbaseinit.plugins.common.sethostname.SetHostNamePlugin
+
+allow_reboot=false
+stop_service_on_exit=false
+check_latest_version=false
+verbose_logging=true
+logdir=C:\Program Files\Cloudbase Solutions\Cloudbase-Init\log\
+logfile=cloudbase-init-unattend.log
 ```
