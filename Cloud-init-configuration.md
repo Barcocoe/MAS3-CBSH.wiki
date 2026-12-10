@@ -1,4 +1,4 @@
-´´´bash
+```bash
 [DEFAULT]
 username=ansible-admin
 groups=Administrators
@@ -27,4 +27,4 @@ check_latest_version=false
 verbose_logging=true
 logdir=C:\Program Files\Cloudbase Solutions\Cloudbase-Init\log\
 logfile=cloudbase-init.log
-´´
+```
