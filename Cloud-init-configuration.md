@@ -1,4 +1,4 @@
-´´
+´´´bash
 [DEFAULT]
 username=ansible-admin
 groups=Administrators
