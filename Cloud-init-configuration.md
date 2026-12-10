@@ -65,3 +65,38 @@ logfile=cloudbase-init-unattend.log
   </component>
 </settings>
 ```
+
+## winrm.ps1
+```bash
+# Profil reseau en Private (sinon WinRM peut etre bloque)
+Get-NetConnectionProfile | Set-NetConnectionProfile -NetworkCategory Private
+
+# Service WinRM
+Set-Service WinRM -StartupType Automatic
+Enable-PSRemoting -Force -SkipNetworkProfileCheck
+
+# Listener HTTPS : on ne le recree que s'il est absent ou obsolete
+$listener = Get-ChildItem WSMan:\LocalHost\Listener |
+  Where-Object { $_.Keys -contains "Transport=HTTPS" }
+
+$needsNew = $true
+if ($listener) {
+  $thumb = (Get-ChildItem $listener.PSPath | Where-Object Name -eq "CertificateThumbprint").Value
+  $existing = Get-ChildItem Cert:\LocalMachine\My | Where-Object Thumbprint -eq $thumb
+  if ($existing -and $existing.Subject -eq "CN=$env:COMPUTERNAME") { $needsNew = $false }
+}
+
+if ($needsNew) {
+  if ($listener) { $listener | Remove-Item -Recurse -Force }
+  $cert = New-SelfSignedCertificate -DnsName $env:COMPUTERNAME `
+          -CertStoreLocation Cert:\LocalMachine\My -NotAfter (Get-Date).AddYears(5)
+  New-Item -Path WSMan:\LocalHost\Listener -Transport HTTPS -Address * `
+          -CertificateThumbPrint $cert.Thumbprint -Force | Out-Null
+}
+
+# Pare-feu
+if (-not (Get-NetFirewallRule -Name "WinRM-HTTPS" -ErrorAction SilentlyContinue)) {
+  New-NetFirewallRule -Name "WinRM-HTTPS" -DisplayName "WinRM HTTPS" `
+    -Protocol TCP -LocalPort 5986 -Action Allow | Out-Null
+}
+```
