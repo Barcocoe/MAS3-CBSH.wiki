@@ -8,6 +8,7 @@ config_drive_cdrom=true
 config_drive_vfat=true
 
 plugins=cloudbaseinit.plugins.common.mtu.MTUPlugin,
+        cloudbaseinit.plugins.common.networkconfig.NetworkConfigPlugin,
         cloudbaseinit.plugins.common.sethostname.SetHostNamePlugin,
         cloudbaseinit.plugins.windows.extendvolumes.ExtendVolumesPlugin,
         cloudbaseinit.plugins.common.localscripts.LocalScriptsPlugin
