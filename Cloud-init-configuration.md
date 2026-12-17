@@ -44,7 +44,8 @@ logdir=C:\Program Files\Cloudbase Solutions\Cloudbase-Init\log\
 logfile=cloudbase-init-unattend.log
 ```
 
-## C:\Program Files\Cloudbase Solutions\Cloudbase-Init\conf\Unattend.xml
+## Unattend.xml 
+C:\Program Files\Cloudbase Solutions\Cloudbase-Init\conf\Unattend.xml
 ```bash
 <?xml version="1.0" encoding="utf-8"?>
 <unattend xmlns="urn:schemas-microsoft-com:unattend">
