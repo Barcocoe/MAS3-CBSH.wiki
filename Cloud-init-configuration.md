@@ -89,7 +89,7 @@ logfile=cloudbase-init-unattend.log
 </unattend>
 ```
 
-## winrm.ps1
+## C:\Program Files\Cloudbase Solutions\Cloudbase-Init\LocalScripts\winrm.ps1
 ```bash
 Start-Transcript -Path "C:\Windows\Temp\winrm-setup.log" -Append
 
