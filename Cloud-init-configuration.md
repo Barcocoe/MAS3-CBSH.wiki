@@ -1,4 +1,4 @@
-## cloudbase-init.conf
+## C:\Program Files\Cloudbase Solutions\Cloudbase-Init\conf\cloudbase-init.conf
 ```bash
 [DEFAULT]
 netbios_host_name_compatibility=true
