@@ -1,4 +1,5 @@
-## Conf 
+# Conf
+## Cloudbase-init.conf
 C:\Program Files\Cloudbase Solutions\Cloudbase-Init\conf\cloudbase-init.conf
 ```bash
 [DEFAULT]
@@ -23,7 +24,8 @@ verbose_logging=true
 logdir=C:\Program Files\Cloudbase Solutions\Cloudbase-Init\log\
 logfile=cloudbase-init.log
 ```
-## C:\Program Files\Cloudbase Solutions\Cloudbase-Init\conf\cloudbase-init-unattend.conf
+## Cloudbase-init-unattend.conf
+C:\Program Files\Cloudbase Solutions\Cloudbase-Init\conf\cloudbase-init-unattend.conf
 ```bash
 [DEFAULT]
 metadata_services=cloudbaseinit.metadata.services.configdrive.ConfigDriveService
@@ -90,7 +92,8 @@ logfile=cloudbase-init-unattend.log
 </unattend>
 ```
 
-## LocalScripts 
+# LocalScripts
+## Winrm
 C:\Program Files\Cloudbase Solutions\Cloudbase-Init\LocalScripts\winrm.ps1
 ```bash
 Start-Transcript -Path "C:\Windows\Temp\winrm-setup.log" -Append
