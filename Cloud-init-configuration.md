@@ -1,4 +1,5 @@
-## C:\Program Files\Cloudbase Solutions\Cloudbase-Init\conf\cloudbase-init.conf
+## Conf 
+C:\Program Files\Cloudbase Solutions\Cloudbase-Init\conf\cloudbase-init.conf
 ```bash
 [DEFAULT]
 netbios_host_name_compatibility=true
@@ -89,7 +90,8 @@ logfile=cloudbase-init-unattend.log
 </unattend>
 ```
 
-## C:\Program Files\Cloudbase Solutions\Cloudbase-Init\LocalScripts\winrm.ps1
+## LocalScripts 
+C:\Program Files\Cloudbase Solutions\Cloudbase-Init\LocalScripts\winrm.ps1
 ```bash
 Start-Transcript -Path "C:\Windows\Temp\winrm-setup.log" -Append
 
