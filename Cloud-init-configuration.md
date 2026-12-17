@@ -22,7 +22,7 @@ verbose_logging=true
 logdir=C:\Program Files\Cloudbase Solutions\Cloudbase-Init\log\
 logfile=cloudbase-init.log
 ```
-## unattend.conf
+## C:\Program Files\Cloudbase Solutions\Cloudbase-Init\conf\cloudbase-init-unattend.conf
 ```bash
 [DEFAULT]
 metadata_services=cloudbaseinit.metadata.services.configdrive.ConfigDriveService
@@ -41,7 +41,7 @@ logdir=C:\Program Files\Cloudbase Solutions\Cloudbase-Init\log\
 logfile=cloudbase-init-unattend.log
 ```
 
-## unattend.xml
+## C:\Program Files\Cloudbase Solutions\Cloudbase-Init\conf\Unattend.xml
 ```bash
 <?xml version="1.0" encoding="utf-8"?>
 <unattend xmlns="urn:schemas-microsoft-com:unattend">
